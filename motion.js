@@ -7,6 +7,91 @@
     vault: 'padhai-vault-unlocked-v1'
   };
 
+
+  // JNTUH R25 Mechanical Engineering course structure (AY 2025-26).
+  // The course codes, titles, L-T-P values and credits below are taken from
+  // the official JNTUH I & II Year syllabus PDF linked in index.html.
+  const R25_SYLLABUS = {
+    1: {
+      label: 'FIRST YEAR',
+      semesters: {
+        1: {
+          credits: 20,
+          subjects: [
+            { code: 'MA101BS', title: 'Matrices and Calculus', l: 3, t: 1, p: 0, credits: 4 },
+            { code: 'PH102BS', title: 'Advanced Engineering Physics', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME103ES', title: 'C Programming and Data Structures', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME104ES', title: 'Engineering Mechanics', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'EN105HS', title: 'English for Skill Enhancement', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'PH106BS', title: 'Advanced Engineering Physics Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'CS107ES', title: 'C Programming and Data Structures Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME108ES', title: 'Engineering Workshop', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'EN109HS', title: 'English Language and Communication Skills Lab', l: 0, t: 0, p: 2, credits: 1 }
+          ]
+        },
+        2: {
+          credits: 21,
+          subjects: [
+            { code: 'MA201BS', title: 'Ordinary Differential Equations and Vector Calculus', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'CH202BS', title: 'Applied Chemistry', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'CS203ES', title: 'Python Programming', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'EE204ES', title: 'Elements of Electrical and Electronics Engineering', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME205ES', title: 'Thermodynamics', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME206ES', title: 'Engineering Drawing and Computer Aided Drafting', l: 2, t: 0, p: 2, credits: 3 },
+            { code: 'CH207BS', title: 'Chemistry Lab for Engineers', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'CS208ES', title: 'Python Programming Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'EE209ES', title: 'Elements of Electrical and Electronics Engineering Lab', l: 0, t: 0, p: 2, credits: 1 }
+          ]
+        }
+      }
+    },
+    2: {
+      label: 'SECOND YEAR',
+      semesters: {
+        1: {
+          credits: 20,
+          subjects: [
+            { code: 'MA301BS', title: 'Probability, Statistics and Complex Variables', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME302PC', title: 'Mechanics of Solids', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME303PC', title: 'Material Science and Metallurgy', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME304PC', title: 'Production Technology', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME305PC', title: 'Fluid Mechanics and Hydraulic Machines', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'MA306PC', title: 'Computational Mathematics Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME307PC', title: 'Production Technology Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME308PC', title: 'Material Science and Mechanics of Solids Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME309PC', title: 'Fluid Mechanics and Hydraulic Machines Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME310SD', title: 'Design Thinking and Ideation', l: 0, t: 0, p: 2, credits: 1 }
+          ]
+        },
+        2: {
+          credits: 21,
+          subjects: [
+            { code: 'ME401PC', title: 'Kinematics of Machinery', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME402PC', title: 'Thermal Engineering - I', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME403PC', title: 'Design of Machine Elements', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME404PC', title: 'Instrumentation and Control Systems', l: 3, t: 0, p: 0, credits: 3 },
+            { code: 'ME405PC', title: 'Operations Research', l: 2, t: 0, p: 0, credits: 2 },
+            { code: 'MS406HS', title: 'Innovation and Entrepreneurship', l: 2, t: 0, p: 0, credits: 2 },
+            { code: 'ME407PC', title: 'Conventional and Computer Aided Machine Drawing', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME408PC', title: 'Instrumentation and Control Systems Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME409PC', title: 'Thermal Engineering-I Lab', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'ME410SD', title: 'Data Analytics and Python for Engineers', l: 0, t: 0, p: 2, credits: 1 },
+            { code: 'VA400HS', title: 'Indian Knowledge System', l: 1, t: 0, p: 0, credits: 1 }
+          ]
+        }
+      }
+    }
+  };
+
+  // Add Google Drive folder URLs here as you create them. Leave a value empty
+  // until its folder is ready. Example: MA101BS: 'https://drive.google.com/drive/folders/....'
+  const SYLLABUS_DRIVE_LINKS = {
+    MA101BS: '', PH102BS: '', ME103ES: '', ME104ES: '', EN105HS: '', PH106BS: '', CS107ES: '', ME108ES: '', EN109HS: '',
+    MA201BS: '', CH202BS: '', CS203ES: '', EE204ES: '', ME205ES: '', ME206ES: '', CH207BS: '', CS208ES: '', EE209ES: '',
+    MA301BS: '', ME302PC: '', ME303PC: '', ME304PC: '', ME305PC: '', MA306PC: '', ME307PC: '', ME308PC: '', ME309PC: '', ME310SD: '',
+    ME401PC: '', ME402PC: '', ME403PC: '', ME404PC: '', ME405PC: '', MS406HS: '', ME407PC: '', ME408PC: '', ME409PC: '', ME410SD: '', VA400HS: ''
+  };
+
   const safeRead = (key, fallback) => {
     try {
       const value = localStorage.getItem(key);
@@ -68,10 +153,152 @@
     }
   }
 
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+  }
+
+  function attachGlassCardTilt(card) {
+    if (!card || card.dataset.tiltBound === 'true') return;
+    card.dataset.tiltBound = 'true';
+    if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+    card.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const rotateX = (0.5 - y) * 7;
+      const rotateY = (x - 0.5) * 8;
+      card.style.setProperty('--mx', `${(x * 100).toFixed(2)}%`);
+      card.style.setProperty('--my', `${(y * 100).toFixed(2)}%`);
+      card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+      card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+      card.style.transform = '';
+    });
+  }
+
+  function initSyllabusExplorer() {
+    const grid = document.getElementById('syllabusGrid');
+    if (!grid) return;
+
+    const yearButtons = [...document.querySelectorAll('[data-syllabus-year]')];
+    const semesterButtons = [...document.querySelectorAll('[data-syllabus-semester]')];
+    const yearLabel = document.getElementById('syllabusYearLabel');
+    const courseCount = document.getElementById('syllabusCourseCount');
+    const creditsTotal = document.getElementById('syllabusCreditsTotal');
+    const sem1Count = document.getElementById('syllabusSem1Count');
+    const sem2Count = document.getElementById('syllabusSem2Count');
+    let selectedYear = 1;
+    let selectedSemester = 1;
+
+    const iconFor = (subject) => {
+      const title = subject.title.toLowerCase();
+      if (/matri|calculus|differential|probability|statistics|mathematics/.test(title)) return ['fa-solid fa-square-root-variable', 'icon-blue'];
+      if (/physics/.test(title)) return ['fa-solid fa-atom', 'icon-cyan'];
+      if (/chemistry/.test(title)) return ['fa-solid fa-flask', 'icon-violet'];
+      if (/programming|data structures|python|data analytics/.test(title)) return ['fa-solid fa-laptop-code', 'icon-green'];
+      if (/electrical|electronic|instrumentation|control/.test(title)) return ['fa-solid fa-microchip', 'icon-pink'];
+      if (/mechanics|solids|machinery|machine elements/.test(title)) return ['fa-solid fa-gears', 'icon-orange'];
+      if (/drawing|drafting/.test(title)) return ['fa-solid fa-compass-drafting', 'icon-cyan'];
+      if (/thermo|thermal|fluid|hydraulic/.test(title)) return ['fa-solid fa-gauge-high', 'icon-rose'];
+      if (/english/.test(title)) return ['fa-solid fa-comments', 'icon-violet'];
+      if (/workshop|production/.test(title)) return ['fa-solid fa-screwdriver-wrench', 'icon-orange'];
+      if (/design thinking|innovation|entrepreneurship/.test(title)) return ['fa-solid fa-lightbulb', 'icon-amber'];
+      if (/lab/.test(title)) return ['fa-solid fa-flask-vial', 'icon-cyan'];
+      return ['fa-solid fa-book-open', 'icon-blue'];
+    };
+
+    const render = () => {
+      const year = R25_SYLLABUS[selectedYear];
+      const semester = year.semesters[selectedSemester];
+      const subjects = semester.subjects;
+      const savedVisits = safeRead(STORAGE.visited, []);
+      const visitedSet = new Set(Array.isArray(savedVisits) ? savedVisits : []);
+
+      yearButtons.forEach((button) => {
+        const active = Number(button.dataset.syllabusYear) === selectedYear;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      semesterButtons.forEach((button) => {
+        const active = Number(button.dataset.syllabusSemester) === selectedSemester;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      if (yearLabel) yearLabel.textContent = `${year.label} / R25`;
+      if (courseCount) courseCount.textContent = `${subjects.length} subjects`;
+      if (creditsTotal) creditsTotal.textContent = `${semester.credits} total credits`;
+      if (sem1Count) sem1Count.textContent = String(year.semesters[1].subjects.length).padStart(2, '0');
+      if (sem2Count) sem2Count.textContent = String(year.semesters[2].subjects.length).padStart(2, '0');
+
+      grid.innerHTML = subjects.map((subject, index) => {
+        const [iconClass, iconColor] = iconFor(subject);
+        const code = escapeHTML(subject.code);
+        const title = escapeHTML(subject.title);
+        const folderUrl = String(SYLLABUS_DRIVE_LINKS[subject.code] || '').trim();
+        const hasFolder = /^https:\/\/drive\.google\.com\//i.test(folderUrl);
+        const visitId = `syllabus-${subject.code}`;
+        const visited = visitedSet.has(visitId);
+        const kind = subject.l > 0 && subject.p > 0 ? 'THEORY + PRACTICAL' : subject.p > 0 ? 'PRACTICAL / ACTIVITY' : 'THEORY';
+        const action = hasFolder
+          ? `<a class="resource-open" href="${escapeHTML(folderUrl)}" target="_blank" rel="noopener" data-syllabus-visit="${code}">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
+          : '<span class="syllabus-pending"><i class="fa-solid fa-link"></i> Drive link not added yet</span>';
+        return `
+          <article class="glass-card syllabus-card" data-course-code="${code}">
+            <div class="card-topline"><span class="card-tag tag-blue">${code}</span><span class="card-index">${String(index + 1).padStart(2, '0')} / ${String(subjects.length).padStart(2, '0')}</span></div>
+            <div class="resource-icon ${iconColor}"><i class="${iconClass}"></i></div>
+            <h3>${title}</h3>
+            <p class="resource-subtitle">${kind}</p>
+            <div class="syllabus-card-meta">
+              <div class="syllabus-ltp"><span>L <b>${subject.l}</b></span><span>T <b>${subject.t}</b></span><span>P <b>${subject.p}</b></span></div>
+              <strong class="syllabus-credit">${subject.credits} ${subject.credits === 1 ? 'CREDIT' : 'CREDITS'}</strong>
+            </div>
+            <div class="syllabus-card-actions">${action}<span class="visited-label" ${visited ? '' : 'hidden'}>Visited ✓</span></div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.glass-card').forEach(attachGlassCardTilt);
+      grid.querySelectorAll('[data-syllabus-visit]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const id = `syllabus-${link.dataset.syllabusVisit}`;
+          const values = safeRead(STORAGE.visited, []);
+          const set = new Set(Array.isArray(values) ? values : []);
+          set.add(id);
+          safeWrite(STORAGE.visited, [...set]);
+          const label = link.closest('.syllabus-card')?.querySelector('.visited-label');
+          if (label) label.hidden = false;
+        });
+      });
+    };
+
+    yearButtons.forEach((button) => button.addEventListener('click', () => {
+      selectedYear = Number(button.dataset.syllabusYear) || 1;
+      selectedSemester = 1;
+      render();
+    }));
+    semesterButtons.forEach((button) => button.addEventListener('click', () => {
+      selectedSemester = Number(button.dataset.syllabusSemester) || 1;
+      render();
+    }));
+
+    render();
+  }
+
   function initCommonUI() {
     document.querySelectorAll('[data-year]').forEach((element) => {
       element.textContent = new Date().getFullYear();
     });
+
+    initSyllabusExplorer();
 
     // Scroll progress and ambient parallax are driven by one animation frame.
     const progress = document.querySelector('#scrollProgress span');
@@ -101,28 +328,7 @@
     updateScrollScene();
 
     // Pointer spotlight and gentle 3D tilt for every glass surface.
-    if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-      document.querySelectorAll('.glass-card').forEach((card) => {
-        card.addEventListener('pointermove', (event) => {
-          if (event.pointerType === 'touch') return;
-          const rect = card.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-          const rotateX = (0.5 - y) * 7;
-          const rotateY = (x - 0.5) * 8;
-          card.style.setProperty('--mx', `${(x * 100).toFixed(2)}%`);
-          card.style.setProperty('--my', `${(y * 100).toFixed(2)}%`);
-          card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
-          card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
-          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.setProperty('--rx', '0deg');
-          card.style.setProperty('--ry', '0deg');
-          card.style.transform = '';
-        });
-      });
-    }
+    document.querySelectorAll('.glass-card').forEach(attachGlassCardTilt);
 
     // Resource visits and copy-link controls.
     const visited = safeRead(STORAGE.visited, []);

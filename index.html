@@ -30,7 +30,8 @@
         <span class="brand-name">Padh<span>.ai</span><small>Surviving R25</small></span>
       </a>
       <div class="nav-links" id="navLinks">
-        <a class="nav-link active" href="index.html">Library</a>
+        <a class="nav-link active" href="index.html#library">Library</a>
+        <a class="nav-link" href="index.html#syllabus">Syllabus</a>
         <a class="nav-link" href="about.html">About</a>
         <a class="nav-link" href="contact.html">Contact</a>
       </div>
@@ -245,6 +246,51 @@
       </div>
       <div class="empty-state" id="emptyState" hidden><span class="empty-icon"><i class="fa-solid fa-ghost"></i></span><h3>No lifelines found.</h3><p>Try a different search. The semester is hard enough already.</p><button class="button button-secondary" type="button" id="clearFilters">Clear filters</button></div>
       <p class="library-note"><i class="fa-solid fa-circle-info"></i> Drive folders open in a new tab. Access depends on the folder's sharing settings.</p>
+    </section>
+
+    <section class="syllabus-section content-width" id="syllabus">
+      <div class="section-heading syllabus-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE OFFICIAL R25 ROADMAP</div>
+          <h2>Every subject. <span class="gradient-text">One place.</span></h2>
+          <p>JNTUH Mechanical Engineering course structure, organised by year and semester.</p>
+        </div>
+        <a class="button button-secondary syllabus-pdf-link" href="https://jntuh.ac.in/uploads/academics/R25_BTech_Mech_Engg_I_II_Year_Syllabus.pdf" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-pdf"></i><span>Official JNTUH syllabus</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="syllabus-explorer">
+        <div class="syllabus-explorer-top">
+          <div class="syllabus-year-tabs" role="group" aria-label="Choose academic year">
+            <button class="syllabus-year-tab active" type="button" data-syllabus-year="1" aria-pressed="true">
+              <span class="syllabus-tab-number">01</span><span class="syllabus-tab-copy"><strong>First Year</strong><small>Foundation year</small></span><i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button class="syllabus-year-tab" type="button" data-syllabus-year="2" aria-pressed="false">
+              <span class="syllabus-tab-number">02</span><span class="syllabus-tab-copy"><strong>Second Year</strong><small>Core mechanical</small></span><i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="syllabus-current-meta">
+            <span class="syllabus-year-kicker" id="syllabusYearLabel">FIRST YEAR / R25</span>
+            <strong id="syllabusCourseCount">9 subjects</strong>
+            <span id="syllabusCreditsTotal">20 total credits</span>
+          </div>
+        </div>
+
+        <div class="syllabus-semester-row">
+          <span class="syllabus-semester-label">PICK A SEMESTER</span>
+          <div class="syllabus-semester-tabs" role="group" aria-label="Choose semester">
+            <button class="syllabus-semester-tab active" type="button" data-syllabus-semester="1" aria-pressed="true">Semester 01 <span id="syllabusSem1Count">09</span></button>
+            <button class="syllabus-semester-tab" type="button" data-syllabus-semester="2" aria-pressed="false">Semester 02 <span id="syllabusSem2Count">09</span></button>
+          </div>
+        </div>
+
+        <div class="syllabus-grid" id="syllabusGrid" aria-live="polite"></div>
+        <div class="syllabus-bottom-note">
+          <span><i class="fa-solid fa-circle-info"></i> Course codes, L-T-P structure and credits follow the JNTUH R25 course-structure tables.</span>
+          <span class="syllabus-note-right">DRIVE FOLDERS WILL APPEAR AS YOU ADD LINKS</span>
+        </div>
+      </div>
     </section>
 
     <section class="gpa-banner content-width">
