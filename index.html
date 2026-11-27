@@ -1,418 +1,265 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Padhai | Surviving R25</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        tech: { 900: '#000000', 800: '#0a0a0c', 700: '#141417', accent: '#ffffff' }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body { 
-            background-color: #000000; 
-            color: #f4f4f5; 
-            overflow-x: hidden; 
-        }
-        
-        /* Vibrant Background Glow Orbs */
-        .glow-orb { 
-            position: absolute; 
-            border-radius: 50%; 
-            filter: blur(140px); 
-            z-index: -1; 
-            opacity: 0.4; 
-            animation: pulse-slow 8s infinite alternate;
-        }
-        .orb-1 { top: -5%; left: -10%; width: 50vw; height: 50vw; background: rgba(0, 195, 255, 0.2); }
-        .orb-2 { top: 30%; right: -10%; width: 45vw; height: 45vw; background: rgba(255, 0, 128, 0.15); }
-        .orb-3 { bottom: -10%; left: 20%; width: 60vw; height: 60vw; background: rgba(111, 0, 255, 0.15); }
-
-        @keyframes pulse-slow {
-            0% { transform: scale(1); opacity: 0.3; }
-            100% { transform: scale(1.1); opacity: 0.5; }
-        }
-
-        /* Apple Scrollytelling Animation (Blur + Translate + Scale) */
-        .reveal { 
-            opacity: 0; 
-            filter: blur(10px);
-            transform: translateY(60px) scale(0.95); 
-            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); 
-        }
-        .reveal.active { 
-            opacity: 1; 
-            filter: blur(0px);
-            transform: translateY(0) scale(1); 
-        }
-
-        /* Apple-Style Frosted Glass with Colorful Hover */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .glass-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.1);
-        }
-        
-        /* Smooth Icon Hover */
-        .glass-card i { transition: transform 0.4s ease, color 0.4s ease; }
-        .glass-card:hover i.fa-google-drive { transform: scale(1.15) rotate(5deg); }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Padh.ai — Surviving R25. A curated academic hub for JNTUH engineering students.">
+  <title>Padh.ai — Surviving R25</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
-<body class="relative min-h-screen antialiased selection:bg-fuchsia-500 selection:text-white">
+<body id="top" class="page-index">
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1" id="orb-1"></span>
+    <span class="orb orb-2" id="orb-2"></span>
+    <span class="orb orb-3" id="orb-3"></span>
+    <span class="ambient-grid"></span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="glow-orb orb-3"></div>
-
-    <nav class="fixed w-full z-50 top-0 border-b border-white/[0.05] bg-black/50 backdrop-blur-xl supports-[backdrop-filter]:bg-black/30">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
-                <i class="fas fa-layer-group text-fuchsia-400 text-2xl drop-shadow-[0_0_10px_rgba(217,70,239,0.5)]"></i>
-                <span class="font-bold tracking-tight text-xl text-white">Padhai <span class="text-fuchsia-400">✨</span></span>
-            </div>
-            
-            <div class="flex gap-3">
-                <a href="about.html" class="text-sm font-semibold text-zinc-300 hover:text-white px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-2 hover:bg-white/10">
-                    <i class="fas fa-rocket text-xs opacity-70"></i> About
-                </a>
-                <a href="contact.html" class="text-sm font-semibold text-zinc-300 bg-white/10 hover:bg-white/20 hover:text-white border border-white/10 px-5 py-2 rounded-full backdrop-blur-md transition-all duration-300 flex items-center gap-2 shadow-lg shadow-black/20">
-                    <i class="fas fa-envelope text-xs opacity-70"></i> Contact
-                </a>
-            </div>
-        </div>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Padh.ai home">
+        <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span class="brand-name">Padh<span>.ai</span><small>Surviving R25</small></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link active" href="index.html">Library</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-search" type="button" data-focus-search aria-label="Search resources">
+          <i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>/</kbd>
+        </button>
+        <button class="button button-primary button-nav" type="button" data-open-gpa>
+          <i class="fa-solid fa-calculator"></i><span>GPA Calculator</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      </div>
     </nav>
+  </header>
 
-    <main class="max-w-7xl mx-auto px-6 pt-40 pb-32">
-        
-        <header class="mb-28 text-center reveal">
-            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-300 text-sm font-semibold tracking-wide backdrop-blur-md">
-                🚨 R25 Survival Kit
-            </div>
-            <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-br from-white via-zinc-200 to-zinc-600 drop-shadow-sm">
-                The Academic Hub. 🧠
-            </h1>
-            <p class="text-zinc-400 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed">
-                Curated lecture notes, lab records, and official PYQs so you don't have to scramble at 2 AM before the exam. <br class="hidden md:block"> You're welcome. 🤝
-            </p>
-        </header>
-
-        <section class="mb-24">
-            <div class="flex items-center gap-6 mb-10 reveal">
-                <h2 class="text-3xl font-bold tracking-tight text-white">Semester 1 👶</h2>
-                <div class="h-[1px] flex-grow bg-gradient-to-r from-white/20 to-transparent"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <a href="https://drive.google.com/drive/folders/1gU9GOdfYckfnjVCTUc8zyqJC077_K5Gu?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-blue-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-blue-500/10 border border-blue-500/20 rounded-2xl group-hover:bg-blue-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
-                            <i class="fas fa-superscript text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-blue-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Maths (M1) 📐</h3>
-                    <p class="text-sm text-zinc-400">Matrices & Calculus</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1u6Z9AzG9wF1KJOr6ywKXWGHic9PWgh-5?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-purple-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-purple-500/10 border border-purple-500/20 rounded-2xl group-hover:bg-purple-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
-                            <i class="fas fa-atom text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-purple-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Eng Physics ⚛️</h3>
-                    <p class="text-sm text-zinc-400">Materials & Mechanics</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1nyW95NqvAsuvba3Be9YeJ9mAlt0hnAUJ?usp=sharing" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-emerald-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 rounded-2xl group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                            <i class="fas fa-flask text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-emerald-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Applied Chem 🧪</h3>
-                    <p class="text-sm text-zinc-400">Engineering Chemistry</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1BGORyS4FZ1ZxUlEOwkhI0PtaK77ZTmFP?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-amber-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-amber-500/10 border border-amber-500/20 rounded-2xl group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                            <i class="fas fa-microchip text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-amber-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">EDC 🔌</h3>
-                    <p class="text-sm text-zinc-400">Electronic Devices</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1XHPv33MUlCrCHVPWwBP13Md-1MihH6-i?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-rose-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-rose-500/10 border border-rose-500/20 rounded-2xl group-hover:bg-rose-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(244,63,94,0.2)]">
-                            <i class="fas fa-cogs text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-rose-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Class. Mech ⚙️</h3>
-                    <p class="text-sm text-zinc-400">Statics & Dynamics</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1ISDTKSpK7vhCN9nRVVCu5sdGo9OJI4yI?usp=drive_link" target="_blank" class="block rounded-3xl p-7 border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-green-500/50 transition-all duration-500 reveal group">
-    <div class="flex justify-between items-start mb-6">
-        <div class="w-12 h-12 flex items-center justify-center bg-green-500/10 rounded-2xl border border-green-500/20 text-green-400 group-hover:bg-green-500 group-hover:text-white transition-all duration-500">
-            <i class="fas fa-bolt text-xl"></i>
+  <main class="page-shell">
+    <section class="hero-section content-width">
+      <div class="hero-copy hero-stagger">
+        <div class="eyebrow hero-badge"><span class="status-dot"></span> THE ENGINEERING SURVIVAL KIT <span class="eyebrow-index">/ 25</span></div>
+        <h1>Surviving <span class="gradient-text">R25</span><span class="hero-period">.</span></h1>
+        <p class="hero-subtitle">Curated to save GPAs 🚀 (mine's cooked btw)</p>
+        <p class="hero-description">The academic chaos, organised. Your JNTUH notes, lab records, internals and PYQs — one calm little corner of the internet.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#library"><span>Explore the library</span><i class="fa-solid fa-arrow-down"></i></a>
+          <button class="button button-secondary" type="button" data-open-gpa><i class="fa-solid fa-chart-line"></i><span>Calculate my GPA</span></button>
         </div>
-        <i class="fas fa-external-link-alt text-xs mt-3 text-zinc-600 group-hover:text-green-400"></i>
-    </div>
-    <h3 class="font-bold text-xl mb-1 text-white">EEE 1 ⚡</h3>
-    <p class="text-sm text-zinc-400">Electrical Basics</p>
-</a>
+        <div class="hero-footnote"><i class="fa-solid fa-wand-magic-sparkles"></i> Less hunting. More passing. Ideally.</div>
+      </div>
 
-                <a href="https://drive.google.com/drive/folders/1oJCow_naCbb4lt-UPoUjlDD3r8HX_xKH?usp=drive_link" target="_blank" class="block rounded-3xl p-7 border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-blue-500/50 transition-all duration-500 reveal group">
-    <div class="flex justify-between items-start mb-6">
-        <div class="w-12 h-12 flex items-center justify-center bg-blue-500/10 rounded-2xl border border-blue-500/20 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-all duration-500">
-            <i class="fas fa-code text-xl"></i>
+      <div class="hero-side">
+        <div class="glass-card hero-console" data-tilt>
+          <div class="console-top"><span class="console-label"><span class="status-dot"></span> YOUR SEMESTER, DECODED</span><span class="console-live">LIVE / R25</span></div>
+          <div class="console-title">Academic<br><span>loadout.</span></div>
+          <div class="console-metrics">
+            <div><strong>01—02</strong><span>Semesters</span></div>
+            <div><strong>∞</strong><span>Last-minute saves</span></div>
+            <div><strong>0</strong><span>Spreadsheets needed</span></div>
+          </div>
+          <div class="console-bottom"><span>MADE FOR THE SURVIVORS</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          <div class="console-orbit" aria-hidden="true"></div>
         </div>
-        <i class="fas fa-external-link-alt text-xs mt-3 text-zinc-600 group-hover:text-blue-400"></i>
-    </div>
-    <h3 class="font-bold text-xl mb-1 text-white">CPDS 💻</h3>
-    <p class="text-sm text-zinc-400">Data Structures & C</p>
-</a>
+        <div class="floating-note"><span class="note-icon"><i class="fa-regular fa-bookmark"></i></span><span><strong>One home for the chaos</strong><small>Drive folders, minus the scavenger hunt.</small></span></div>
+      </div>
+    </section>
 
-                <a href="https://drive.google.com/drive/folders/1vpwv6ECNZWGyinlZLf8hWlh9MJPQiS4e?usp=sharing" target="_blank" class="block rounded-3xl p-7 border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-indigo-500/50 transition-all duration-500 reveal group">
-    <div class="flex justify-between items-start mb-6">
-        <div class="w-12 h-12 flex items-center justify-center bg-indigo-500/10 rounded-2xl border border-indigo-500/20 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-500 shadow-[0_0_15px_rgba(129,140,248,0.2)]">
-            <i class="fas fa-pen-fancy text-xl"></i>
+    <section class="library-section content-width" id="library">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE RESOURCE INDEX</div>
+          <h2>Find your <span class="gradient-text">lifeline.</span></h2>
+          <p>Everything in its place. Your future self says thanks.</p>
         </div>
-        <i class="fas fa-external-link-alt text-xs mt-3 text-zinc-600 group-hover:text-indigo-400"></i>
-    </div>
-    <h3 class="font-bold text-xl mb-1 text-white">English ✍️</h3>
-    <p class="text-sm text-zinc-400">Professional Communication</p>
-</a>
-            </div>
-        </section>
+        <div class="library-count"><span class="count-pulse"></span><span id="visibleCount">19</span> ITEMS IN THE VAULT</div>
+      </div>
 
-        <section class="mb-24">
-            <div class="flex items-center gap-6 mb-10 reveal">
-                <h2 class="text-3xl font-bold tracking-tight text-white">Semester 2 💀</h2>
-                <div class="h-[1px] flex-grow bg-gradient-to-r from-white/20 to-transparent"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <a href="https://drive.google.com/drive/folders/11eQhVodrv6Gkz8bpFgyyYLDKZk8rOiIr?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-cyan-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-cyan-500/10 border border-cyan-500/20 rounded-2xl group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(34,211,238,0.2)]">
-                            <i class="fas fa-wave-square text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-cyan-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Maths (ODVEC) 📈</h3>
-                    <p class="text-sm text-zinc-400">ODEs & Vector Calc</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1u6Z9AzG9wF1KJOr6ywKXWGHic9PWgh-5?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-purple-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-purple-500/10 border border-purple-500/20 rounded-2xl group-hover:bg-purple-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
-                            <i class="fas fa-atom text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-purple-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Eng Physics ⚛️</h3>
-                    <p class="text-sm text-zinc-400">Materials & Mechanics</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1nyW95NqvAsuvba3Be9YeJ9mAlt0hnAUJ?usp=sharing" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-emerald-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 rounded-2xl group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                            <i class="fas fa-flask text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-emerald-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Applied Chem 🧪</h3>
-                    <p class="text-sm text-zinc-400">Engineering Chemistry</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1BGORyS4FZ1ZxUlEOwkhI0PtaK77ZTmFP?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-amber-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-amber-500/10 border border-amber-500/20 rounded-2xl group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                            <i class="fas fa-microchip text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-amber-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">EDC 🔌</h3>
-                    <p class="text-sm text-zinc-400">Electronic Devices</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1XHPv33MUlCrCHVPWwBP13Md-1MihH6-i?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-7 group reveal">
-                    <div class="flex justify-between items-start mb-6 text-rose-400">
-                        <div class="w-12 h-12 flex items-center justify-center bg-rose-500/10 border border-rose-500/20 rounded-2xl group-hover:bg-rose-500 group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(244,63,94,0.2)]">
-                            <i class="fas fa-cogs text-xl"></i>
-                        </div>
-                        <i class="fab fa-google-drive opacity-40 group-hover:opacity-100 group-hover:text-rose-400 transition-all text-xl mt-2"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-white">Class. Mech ⚙️</h3>
-                    <p class="text-sm text-zinc-400">Statics & Dynamics</p>
-                </a>
-
-                <a href="https://drive.google.com/drive/folders/1M_BOZgTLiDw6i58ag893cHoGU5YiknUn?usp=drive_link" target="_blank" class="block rounded-3xl p-7 border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-yellow-500/50 transition-all duration-500 reveal group">
-    <div class="flex justify-between items-start mb-6">
-        <div class="w-12 h-12 flex items-center justify-center bg-yellow-500/10 rounded-2xl border border-yellow-500/20 text-yellow-500 group-hover:bg-yellow-500 group-hover:text-black transition-all duration-500">
-            <i class="fab fa-python text-xl"></i>
+      <div class="library-toolbar">
+        <label class="search-box" for="resourceSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="resourceSearch" type="search" placeholder="Search subjects, notes, PYQs..." autocomplete="off">
+          <span class="search-shortcut"><kbd>/</kbd> or <kbd>⌘ K</kbd></span>
+        </label>
+        <div class="filter-pills" role="group" aria-label="Filter resources">
+          <button class="filter-pill active" type="button" data-filter="all">All <span>19</span></button>
+          <button class="filter-pill" type="button" data-filter="sem1">Sem 1</button>
+          <button class="filter-pill" type="button" data-filter="sem2">Sem 2</button>
+          <button class="filter-pill" type="button" data-filter="vault">The Vault</button>
+          <button class="filter-pill" type="button" data-filter="pyqs">PYQs</button>
         </div>
-        <i class="fas fa-external-link-alt text-xs mt-3 text-zinc-600 group-hover:text-yellow-500"></i>
-    </div>
-    <h3 class="font-bold text-xl mb-1 text-white">Python 🐍</h3>
-    <p class="text-sm text-zinc-400">Programming Basics</p>
-</a>
+      </div>
 
-                <div class="rounded-3xl p-7 border border-white/[0.03] bg-white/[0.02] opacity-50 reveal grayscale hover:grayscale-0 transition-all duration-500">
-                    <div class="flex justify-between items-start mb-6 text-zinc-500">
-                        <div class="w-12 h-12 flex items-center justify-center bg-black/50 rounded-2xl border border-white/5">
-                            <i class="fas fa-drafting-compass text-xl"></i>
-                        </div>
-                        <i class="fas fa-lock text-sm mt-3"></i>
-                    </div>
-                    <h3 class="font-bold text-xl mb-1 text-zinc-400">Eng Drawing 📏</h3>
-                    <p class="text-sm text-zinc-600">Coming Soon</p>
-                </div>
-            </div>
-        </section>
+      <div class="resource-grid" id="resourceGrid">
+        <!-- Semester 1 -->
+        <article class="glass-card resource-card" data-category="sem1" data-search="maths m1 matrices calculus semester 1 notes">
+          <div class="card-topline"><span class="card-tag tag-blue">SEMESTER 01</span><span class="card-index">01 / 08</span></div>
+          <div class="resource-icon icon-blue"><i class="fa-solid fa-square-root-variable"></i></div>
+          <h3>Maths (M1)</h3><p class="resource-subtitle">Matrices &amp; Calculus</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1gU9GOdfYckfnjVCTUc8zyqJC077_K5Gu?usp=drive_link" target="_blank" rel="noopener" data-visit="m1">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1gU9GOdfYckfnjVCTUc8zyqJC077_K5Gu?usp=drive_link" aria-label="Copy Maths M1 link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem1" data-search="engineering physics materials mechanics semester 1">
+          <div class="card-topline"><span class="card-tag tag-cyan">SEMESTER 01</span><span class="card-index">02 / 08</span></div>
+          <div class="resource-icon icon-cyan"><i class="fa-solid fa-atom"></i></div>
+          <h3>Eng Physics</h3><p class="resource-subtitle">Materials &amp; Mechanics</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1u6Z9AzG9wF1KJOr6ywKXWGHic9PWgh-5?usp=drive_link" target="_blank" rel="noopener" data-visit="physics">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1u6Z9AzG9wF1KJOr6ywKXWGHic9PWgh-5?usp=drive_link" aria-label="Copy Engineering Physics link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem1" data-search="applied chemistry engineering chemistry semester 1">
+          <div class="card-topline"><span class="card-tag tag-violet">SEMESTER 01</span><span class="card-index">03 / 08</span></div>
+          <div class="resource-icon icon-violet"><i class="fa-solid fa-flask"></i></div>
+          <h3>Applied Chem</h3><p class="resource-subtitle">Engineering Chemistry</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1nyW95NqvAsuvba3Be9YeJ9mAlt0hnAUJ?usp=sharing" target="_blank" rel="noopener" data-visit="chemistry">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1nyW95NqvAsuvba3Be9YeJ9mAlt0hnAUJ?usp=sharing" aria-label="Copy Applied Chemistry link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem1" data-search="edc electronic devices circuits semester 1">
+          <div class="card-topline"><span class="card-tag tag-pink">SEMESTER 01</span><span class="card-index">04 / 08</span></div>
+          <div class="resource-icon icon-pink"><i class="fa-solid fa-microchip"></i></div>
+          <h3>EDC</h3><p class="resource-subtitle">Electronic Devices</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1BGORyS4FZ1ZxUlEOwkhI0PtaK77ZTmFP?usp=drive_link" target="_blank" rel="noopener" data-visit="edc">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1BGORyS4FZ1ZxUlEOwkhI0PtaK77ZTmFP?usp=drive_link" aria-label="Copy EDC link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem1" data-search="classical mechanics statics dynamics engineering mechanics semester 1">
+          <div class="card-topline"><span class="card-tag tag-orange">SEMESTER 01</span><span class="card-index">05 / 08</span></div>
+          <div class="resource-icon icon-orange"><i class="fa-solid fa-compass-drafting"></i></div>
+          <h3>Class. Mech</h3><p class="resource-subtitle">Statics &amp; Dynamics</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1XHPv33MUlCrCHVPWwBP13Md-1MihH6-i?usp=drive_link" target="_blank" rel="noopener" data-visit="class-mech">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1XHPv33MUlCrCHVPWwBP13Md-1MihH6-i?usp=drive_link" aria-label="Copy Classical Mechanics link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem1" data-search="eee 1 electrical basics semester 1">
+          <div class="card-topline"><span class="card-tag tag-green">SEMESTER 01</span><span class="card-index">06 / 08</span></div>
+          <div class="resource-icon icon-green"><i class="fa-solid fa-bolt"></i></div>
+          <h3>EEE 1</h3><p class="resource-subtitle">Electrical Basics</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1ISDTKSpK7vhCN9nRVVCu5sdGo9OJI4yI?usp=drive_link" target="_blank" rel="noopener" data-visit="eee1">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1ISDTKSpK7vhCN9nRVVCu5sdGo9OJI4yI?usp=drive_link" aria-label="Copy EEE 1 link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem1" data-search="cpds data structures c programming semester 1">
+          <div class="card-topline"><span class="card-tag tag-blue">SEMESTER 01</span><span class="card-index">07 / 08</span></div>
+          <div class="resource-icon icon-blue"><i class="fa-solid fa-code"></i></div>
+          <h3>CPDS</h3><p class="resource-subtitle">Data Structures &amp; C</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1oJCow_naCbb4lt-UPoUjlDD3r8HX_xKH?usp=drive_link" target="_blank" rel="noopener" data-visit="cpds">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1oJCow_naCbb4lt-UPoUjlDD3r8HX_xKH?usp=drive_link" aria-label="Copy CPDS link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem1" data-search="english professional communication semester 1">
+          <div class="card-topline"><span class="card-tag tag-violet">SEMESTER 01</span><span class="card-index">08 / 08</span></div>
+          <div class="resource-icon icon-violet"><i class="fa-solid fa-pen-nib"></i></div>
+          <h3>English</h3><p class="resource-subtitle">Professional Communication</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1vpwv6ECNZWGyinlZLf8hWlh9MJPQiS4e?usp=sharing" target="_blank" rel="noopener" data-visit="english">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1vpwv6ECNZWGyinlZLf8hWlh9MJPQiS4e?usp=sharing" aria-label="Copy English link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
 
-        <section class="mb-24">
-            <div class="flex items-center gap-6 mb-10 reveal">
-                <h2 class="text-3xl font-bold tracking-tight text-white">The Vault 📂 <span class="bg-indigo-500/20 text-indigo-300 text-sm py-1 px-3 rounded-full ml-2 align-middle font-bold border border-indigo-500/30">Top Secret</span></h2>
-                <div class="h-[1px] flex-grow bg-gradient-to-r from-white/20 to-transparent"></div>
-            </div>
+        <!-- Semester 2 -->
+        <article class="glass-card resource-card" data-category="sem2" data-search="maths odv ec ode differential equations vector calculus semester 2">
+          <div class="card-topline"><span class="card-tag tag-blue">SEMESTER 02</span><span class="card-index">01 / 07</span></div>
+          <div class="resource-icon icon-blue"><i class="fa-solid fa-infinity"></i></div>
+          <h3>Maths (ODVEC)</h3><p class="resource-subtitle">ODEs &amp; Vector Calc</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/11eQhVodrv6Gkz8bpFgyyYLDKZk8rOiIr?usp=drive_link" target="_blank" rel="noopener" data-visit="odvec">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/11eQhVodrv6Gkz8bpFgyyYLDKZk8rOiIr?usp=drive_link" aria-label="Copy ODVEC link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem2" data-search="engineering physics materials mechanics semester 2">
+          <div class="card-topline"><span class="card-tag tag-cyan">SEMESTER 02</span><span class="card-index">02 / 07</span></div>
+          <div class="resource-icon icon-cyan"><i class="fa-solid fa-atom"></i></div>
+          <h3>Eng Physics</h3><p class="resource-subtitle">Materials &amp; Mechanics</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Shared course folder</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1u6Z9AzG9wF1KJOr6ywKXWGHic9PWgh-5?usp=drive_link" target="_blank" rel="noopener" data-visit="physics-s2">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1u6Z9AzG9wF1KJOr6ywKXWGHic9PWgh-5?usp=drive_link" aria-label="Copy Engineering Physics link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem2" data-search="applied chemistry engineering chemistry semester 2">
+          <div class="card-topline"><span class="card-tag tag-violet">SEMESTER 02</span><span class="card-index">03 / 07</span></div>
+          <div class="resource-icon icon-violet"><i class="fa-solid fa-flask"></i></div>
+          <h3>Applied Chem</h3><p class="resource-subtitle">Engineering Chemistry</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Shared course folder</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1nyW95NqvAsuvba3Be9YeJ9mAlt0hnAUJ?usp=sharing" target="_blank" rel="noopener" data-visit="chemistry-s2">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1nyW95NqvAsuvba3Be9YeJ9mAlt0hnAUJ?usp=sharing" aria-label="Copy Applied Chemistry link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem2" data-search="edc electronic devices semester 2">
+          <div class="card-topline"><span class="card-tag tag-pink">SEMESTER 02</span><span class="card-index">04 / 07</span></div>
+          <div class="resource-icon icon-pink"><i class="fa-solid fa-microchip"></i></div>
+          <h3>EDC</h3><p class="resource-subtitle">Electronic Devices</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Shared course folder</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1BGORyS4FZ1ZxUlEOwkhI0PtaK77ZTmFP?usp=drive_link" target="_blank" rel="noopener" data-visit="edc-s2">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1BGORyS4FZ1ZxUlEOwkhI0PtaK77ZTmFP?usp=drive_link" aria-label="Copy EDC link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem2" data-search="classical mechanics statics dynamics semester 2">
+          <div class="card-topline"><span class="card-tag tag-orange">SEMESTER 02</span><span class="card-index">05 / 07</span></div>
+          <div class="resource-icon icon-orange"><i class="fa-solid fa-compass-drafting"></i></div>
+          <h3>Class. Mech</h3><p class="resource-subtitle">Statics &amp; Dynamics</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Shared course folder</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1XHPv33MUlCrCHVPWwBP13Md-1MihH6-i?usp=drive_link" target="_blank" rel="noopener" data-visit="class-mech-s2">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1XHPv33MUlCrCHVPWwBP13Md-1MihH6-i?usp=drive_link" aria-label="Copy Classical Mechanics link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="sem2" data-search="python programming basics semester 2">
+          <div class="card-topline"><span class="card-tag tag-green">SEMESTER 02</span><span class="card-index">06 / 07</span></div>
+          <div class="resource-icon icon-green"><i class="fa-brands fa-python"></i></div>
+          <h3>Python</h3><p class="resource-subtitle">Programming Basics</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Notes &amp; material</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1M_BOZgTLiDw6i58ag893cHoGU5YiknUn?usp=drive_link" target="_blank" rel="noopener" data-visit="python">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1M_BOZgTLiDw6i58ag893cHoGU5YiknUn?usp=drive_link" aria-label="Copy Python link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card locked-card" data-category="sem2" data-search="engineering drawing graphics coming soon locked">
+          <div class="card-topline"><span class="card-tag tag-muted">SEMESTER 02</span><span class="card-index">07 / 07</span></div>
+          <div class="resource-icon icon-muted"><i class="fa-solid fa-drafting-compass"></i></div>
+          <h3>Eng Drawing</h3><p class="resource-subtitle">Coming Soon — currently under construction</p>
+          <div class="card-meta"><span><i class="fa-solid fa-lock"></i> Locked card</span><span class="lock-label">SOON</span></div>
+          <div class="card-actions"><span class="resource-open disabled-action">In the works <i class="fa-solid fa-hourglass-half"></i></span><span class="lock-chip"><i class="fa-solid fa-lock"></i></span></div>
+        </article>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <a href="https://drive.google.com/drive/folders/1jsDmR6SiLeW5jy8nzFYK3aAtQLWKFx2n?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-8 group flex flex-col sm:flex-row items-start gap-6 reveal hover:border-indigo-500/40">
-                    <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/30 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
-                        <i class="fas fa-book-open text-indigo-400 group-hover:text-white text-2xl transition-colors"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Lab Records 📓</h3>
-                        <p class="text-zinc-400 text-sm leading-relaxed mb-5">Don't reinvent the wheel. Official laboratory records, manuals, and practical observations.</p>
-                        <span class="inline-flex items-center gap-2 text-sm font-bold text-indigo-400 tracking-wide group-hover:text-indigo-300">
-                            Steal these <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform duration-300"></i>
-                        </span>
-                    </div>
-                </a>
+        <!-- The Vault -->
+        <article class="glass-card resource-card" data-category="vault" data-search="lab records practical files observation experiments record book">
+          <div class="card-topline"><span class="card-tag tag-rose">THE VAULT</span><span class="card-index">01 / 03</span></div>
+          <div class="resource-icon icon-rose"><i class="fa-solid fa-book-open"></i></div>
+          <h3>Lab Records</h3><p class="resource-subtitle">Practical files &amp; records</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Lab essentials</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1jsDmR6SiLeW5jy8nzFYK3aAtQLWKFx2n?usp=drive_link" target="_blank" rel="noopener" data-visit="lab-records">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1jsDmR6SiLeW5jy8nzFYK3aAtQLWKFx2n?usp=drive_link" aria-label="Copy Lab Records link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card" data-category="vault" data-search="internal test files mid exams question papers practice">
+          <div class="card-topline"><span class="card-tag tag-rose">THE VAULT</span><span class="card-index">02 / 03</span></div>
+          <div class="resource-icon icon-rose"><i class="fa-solid fa-file-circle-check"></i></div>
+          <h3>Internal Test Files</h3><p class="resource-subtitle">Mid exams &amp; practice material</p>
+          <div class="card-meta"><span><i class="fa-regular fa-folder-open"></i> Internal prep</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://drive.google.com/drive/folders/1OaWUQAVcNnTc6GgYnC6DJmq7-HYMEeuo?usp=drive_link" target="_blank" rel="noopener" data-visit="internal-tests">Open Drive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://drive.google.com/drive/folders/1OaWUQAVcNnTc6GgYnC6DJmq7-HYMEeuo?usp=drive_link" aria-label="Copy Internal Test Files link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+        <article class="glass-card resource-card locked-card" data-category="vault" data-search="senior semesters 3 4 5 6 7 8 locked teaser">
+          <div class="card-topline"><span class="card-tag tag-muted">THE VAULT</span><span class="card-index">03 / 03</span></div>
+          <div class="resource-icon icon-muted"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>Senior Semesters</h3><p class="resource-subtitle">Semesters 3–8 · Your next chapters</p>
+          <div class="card-meta"><span><i class="fa-solid fa-lock"></i> Locked teaser</span><span class="lock-label">COMING LATER</span></div>
+          <div class="card-actions"><span class="resource-open disabled-action">Stay tuned <i class="fa-solid fa-hourglass-half"></i></span><span class="lock-chip"><i class="fa-solid fa-lock"></i></span></div>
+        </article>
 
-                <a href="https://drive.google.com/drive/folders/1OaWUQAVcNnTc6GgYnC6DJmq7-HYMEeuo?usp=drive_link" target="_blank" class="glass-card rounded-3xl p-8 group flex flex-col sm:flex-row items-start gap-6 reveal hover:border-pink-500/40">
-                    <div class="w-16 h-16 rounded-2xl bg-pink-500/10 flex items-center justify-center shrink-0 border border-pink-500/30 group-hover:bg-pink-500 group-hover:text-white transition-all duration-300 shadow-[0_0_20px_rgba(236,72,153,0.2)]">
-                        <i class="fas fa-file-signature text-pink-400 group-hover:text-white text-2xl transition-colors"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Internal Test Files 📝</h3>
-                        <p class="text-zinc-400 text-sm leading-relaxed mb-5">Midterms, quizzes, and assignment questions. Because we all know they repeat questions.</p>
-                        <span class="inline-flex items-center gap-2 text-sm font-bold text-pink-400 tracking-wide group-hover:text-pink-300">
-                            See the future <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform duration-300"></i>
-                        </span>
-                    </div>
-                </a>
-            </div>
-        </section>
+        <!-- PYQs -->
+        <article class="glass-card resource-card pyq-card" data-category="pyqs" data-search="official jntuh test series previous question papers r07 r22 old papers">
+          <div class="card-topline"><span class="card-tag tag-amber">PYQ ARCHIVE</span><span class="card-index">01 / 01</span></div>
+          <div class="resource-icon icon-amber"><i class="fa-solid fa-file-pdf"></i></div>
+          <h3>Official JNTUH Test Series</h3><p class="resource-subtitle">R07–R22 · Previous question papers</p>
+          <div class="card-meta"><span><i class="fa-solid fa-building-columns"></i> JNTUH Student Services</span><span class="visited-label" hidden>Visited ✓</span></div>
+          <div class="card-actions"><a class="resource-open" href="https://studentservices.jntuh.ac.in/oss/syllabus_action.html?level=1.B.Tech&amp;l123=0&amp;type=previousQPapers" target="_blank" rel="noopener" data-visit="jntuh-pyqs">Open archive <i class="fa-solid fa-arrow-up-right-from-square"></i></a><button class="copy-link" type="button" data-copy="https://studentservices.jntuh.ac.in/oss/syllabus_action.html?level=1.B.Tech&amp;l123=0&amp;type=previousQPapers" aria-label="Copy JNTUH PYQ archive link"><i class="fa-regular fa-copy"></i></button></div>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><span class="empty-icon"><i class="fa-solid fa-ghost"></i></span><h3>No lifelines found.</h3><p>Try a different search. The semester is hard enough already.</p><button class="button button-secondary" type="button" id="clearFilters">Clear filters</button></div>
+      <p class="library-note"><i class="fa-solid fa-circle-info"></i> Drive folders open in a new tab. Access depends on the folder's sharing settings.</p>
+    </section>
 
-        <section>
-            <div class="flex items-center gap-6 mb-10 reveal">
-                <h2 class="text-3xl font-bold tracking-tight text-white">Previous Papers 📜</h2>
-                <div class="h-[1px] flex-grow bg-gradient-to-r from-white/20 to-transparent"></div>
-            </div>
+    <section class="gpa-banner content-width">
+      <div class="gpa-banner-icon"><i class="fa-solid fa-calculator"></i></div>
+      <div class="gpa-banner-copy"><span class="eyebrow">THE NUMBERS DON'T HAVE TO HURT</span><h2>Calculate it. Don't guess it.</h2><p>Weighted SGPA and CGPA, without the spreadsheet side quest.</p></div>
+      <button class="button button-primary" type="button" data-open-gpa>Open GPA calculator <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+      <div class="banner-glow" aria-hidden="true"></div>
+    </section>
 
-            <div class="grid grid-cols-1 gap-6 mb-6">
-                <div class="glass-card rounded-3xl p-8 reveal border-green-500/20 hover:border-green-500/50 relative overflow-hidden group transition-all duration-500">
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-green-500/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-green-500/20 transition-colors duration-700"></div>
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 relative z-10">
-                        <div class="flex-grow">
-                            <div class="flex items-center gap-4 mb-3">
-                                <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/30 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
-                                    <i class="fas fa-university text-green-400 text-xl"></i>
-                                </div>
-                                <h3 class="text-2xl font-bold text-white">Official JNTUH Test Series</h3>
-                            </div>
-                            <p class="text-zinc-400 text-sm md:text-base max-w-2xl leading-relaxed">
-                                Redirects to the holy grail (JNTUH OSS portal). Contains complete subject-wise and semester-wise PYQs from the stone age (<strong class="text-white font-semibold">R07 through R22</strong>).
-                            </p>
-                        </div>
-                        <a href="https://studentservices.jntuh.ac.in/oss/syllabus_action.html?level=1.B.Tech&l123=0&type=previousQPapers" target="_blank" class="shrink-0 bg-white text-black px-8 py-4 rounded-full font-bold hover:scale-105 hover:bg-green-400 hover:text-black transition-all duration-300 flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-                            Open Portal <i class="fas fa-external-link-alt text-sm"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="rounded-3xl p-8 border border-dashed border-white/10 bg-black/20 flex items-center justify-between reveal">
-                <div>
-                    <h4 class="font-bold text-zinc-300 text-lg mb-1">Senior Semesters (3-8) 🧓</h4>
-                    <p class="text-sm text-zinc-500">Locked until we actually survive the first year.</p>
-                </div>
-                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
-                    <i class="fas fa-lock text-zinc-500 text-lg"></i>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="border-t border-white/[0.05] py-10 text-center mt-12 bg-black/50 backdrop-blur-xl">
-        <div class="flex justify-center items-center gap-2 mb-2">
-            <i class="fas fa-layer-group text-fuchsia-500 opacity-80 text-sm"></i>
-            <span class="font-bold text-white opacity-80 tracking-tight">Padhai</span>
-        </div>
-        <p class="text-zinc-500 text-xs font-medium uppercase tracking-widest mt-3">Curated to save GPAs🚀 (mine's cooked btw) </p>
+    <footer class="site-footer content-width">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span class="brand-name">Padh<span>.ai</span><small>Surviving R25</small></span></a>
+      <p>Built for the syllabus survivors. <span>© <span data-year></span> Padh.ai</span></p>
+      <div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a></div>
     </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.reveal');
-            
-            const revealOnScroll = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        // Add active class to trigger CSS transitions
-                        entry.target.classList.add('active');
-                        // Optional: Stop observing once revealed so it doesn't animate out and in constantly
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.15, // Trigger slightly later for a better scroll feel
-                rootMargin: "0px 0px -50px 0px"
-            });
-
-            reveals.forEach((element, index) => {
-                // Staggered delay for grid items so they flow in beautifully
-                element.style.transitionDelay = `${(index % 4) * 0.1}s`;
-                revealOnScroll.observe(element);
-            });
-        });
-    </script>
+  </main>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

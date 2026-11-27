@@ -1,158 +1,72 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Padh.ai</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        tech: { 900: '#000000', 800: '#0a0a0c', 700: '#141417', accent: '#ffffff' }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body { background-color: #000000; color: #f4f4f5; overflow-x: hidden; }
-        .glow-orb { position: absolute; border-radius: 50%; filter: blur(140px); z-index: -1; opacity: 0.4; animation: pulse-slow 8s infinite alternate; }
-        .orb-1 { top: 10%; left: -10%; width: 45vw; height: 45vw; background: rgba(59, 130, 246, 0.2); }
-        .orb-2 { bottom: 10%; right: -10%; width: 50vw; height: 50vw; background: rgba(236, 72, 153, 0.15); }
-
-        @keyframes pulse-slow { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(1.1); opacity: 0.5; } }
-
-        .reveal { opacity: 0; filter: blur(10px); transform: translateY(40px) scale(0.98); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); }
-        .reveal.active { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .glass-card:hover {
-            transform: translateY(-8px) scale(1.02); background: rgba(255, 255, 255, 0.05);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.1);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Contact the founder of Padh.ai — Surviving R25.">
+  <title>Contact — Padh.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
-<body class="relative min-h-screen antialiased selection:bg-blue-500 selection:text-white flex flex-col">
-
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-
-    <nav class="fixed w-full z-50 top-0 border-b border-white/[0.05] bg-black/50 backdrop-blur-xl supports-[backdrop-filter]:bg-black/30">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
-                <i class="fas fa-layer-group text-blue-500 text-2xl drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]"></i>
-                <span class="font-bold tracking-tight text-xl text-white">Padh<span class="text-blue-500">.ai</span></span>
-            </a>
-            <div class="flex gap-2 sm:gap-4 items-center">
-                <a href="index.html" class="text-sm font-semibold text-zinc-400 hover:text-white px-3 py-2 rounded-full transition-all duration-300 hover:bg-white/10 hidden sm:block">Home</a>
-                <a href="about.html" class="text-sm font-semibold text-zinc-400 hover:text-white px-3 py-2 rounded-full transition-all duration-300 hover:bg-white/10">About</a>
-                <a href="contact.html" class="text-sm font-semibold text-white bg-white/10 px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-2 border border-white/10 shadow-lg shadow-black/20">
-                    <i class="fas fa-envelope text-xs opacity-70"></i> Contact
-                </a>
-            </div>
-        </div>
+<body id="top" class="page-contact">
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1" id="orb-1"></span><span class="orb orb-2" id="orb-2"></span><span class="orb orb-3" id="orb-3"></span><span class="ambient-grid"></span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Padh.ai home"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span class="brand-name">Padh<span>.ai</span><small>Surviving R25</small></span></a>
+      <div class="nav-links" id="navLinks"><a class="nav-link" href="index.html">Library</a><a class="nav-link" href="about.html">About</a><a class="nav-link active" href="contact.html">Contact</a></div>
+      <div class="nav-actions"><a class="nav-search nav-search-link" href="index.html#library"><i class="fa-solid fa-layer-group"></i><span>Library</span></a><button class="button button-primary button-nav" type="button" data-open-gpa><i class="fa-solid fa-calculator"></i><span>GPA Calculator</span></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
     </nav>
+  </header>
+  <main class="page-shell">
+    <section class="subpage-hero content-width hero-stagger">
+      <div class="eyebrow hero-badge"><span class="status-dot"></span> THE HUMAN BEHIND THE TABS</div>
+      <h1>Say <span class="gradient-text">hello.</span></h1>
+      <p class="hero-subtitle">Got a resource, correction, or a survival tip?</p>
+      <p class="hero-description">Send it over. Better resources make the whole batch's life a little easier.</p>
+    </section>
 
-    <main class="flex-grow flex flex-col justify-center pt-32 pb-20 px-6">
-        
-        <header class="mb-16 text-center reveal">
-            <h1 class="text-5xl md:text-7xl font-black mb-4 tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white via-zinc-200 to-zinc-600">
-                Connect.
-            </h1>
-            <p class="text-zinc-500 text-lg">Drop a line. Or don't.</p>
-        </header>
+    <section class="contact-layout content-width">
+      <article class="glass-card founder-card" data-tilt>
+        <div class="founder-card-top"><span class="card-tag tag-blue">FOUNDER / BUILDER</span><span class="founder-online"><span class="status-dot"></span> OPEN TO GOOD IDEAS</span></div>
+        <div class="founder-avatar">AS<span class="avatar-spark">✳</span></div>
+        <h2>Armaan Singh</h2>
+        <p class="founder-role">Mechanical Engineering · JNTUH</p>
+        <div class="founder-divider"></div>
+        <div class="founder-detail"><span>ROLL NUMBER</span><strong>25011A0308</strong><button type="button" class="mini-copy" data-copy="25011A0308" aria-label="Copy roll number"><i class="fa-regular fa-copy"></i></button></div>
+        <div class="founder-detail"><span>EMAIL</span><a href="mailto:25011a0308@jntuhceh.ac.in">25011a0308@jntuhceh.ac.in <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+        <div class="founder-socials"><a href="https://www.linkedin.com/in/armaan-singh-61b9582b9/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span><i class="fa-solid fa-arrow-up-right-from-square external-icon"></i></a><a href="https://www.instagram.com/singh.ularity/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><span>Instagram</span><i class="fa-solid fa-arrow-up-right-from-square external-icon"></i></a></div>
+      </article>
+      <div class="contact-side">
+        <article class="glass-card contact-message" data-tilt>
+          <div class="eyebrow"><span class="eyebrow-line"></span> DROP A NOTE</div>
+          <h2>Let's make this <span class="gradient-text">better.</span></h2>
+          <p>Found a broken link? Have notes to contribute? Spotted a typo? Email is the most reliable way to reach me.</p>
+          <a class="button button-primary contact-email-button" href="mailto:25011a0308@jntuhceh.ac.in">Email the founder <i class="fa-solid fa-paper-plane"></i></a>
+        </article>
+        <article class="glass-card no-phone-card" data-tilt>
+          <span class="phone-icon"><i class="fa-solid fa-phone-slash"></i></span>
+          <div><span class="eyebrow">PHONE NUMBER</span><h3>+91 (naw i aint dropping it)</h3><p>Boundaries, but make it academic.</p></div>
+        </article>
+      </div>
+    </section>
 
-        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
-            
-            <div class="glass-card p-10 rounded-[32px] text-center group reveal hover:border-blue-500/40 relative overflow-hidden flex flex-col justify-between">
-                <div class="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div class="relative z-10">
-                    <div class="w-16 h-16 bg-blue-500/10 text-blue-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-all duration-500 shadow-[0_0_20px_rgba(59,130,246,0.2)]">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 text-white">Email</h3>
-                    <p class="text-zinc-400 mb-6 text-sm">For contributions or feedback</p>
-                    <a href="mailto:25011a0308@jntuhceh.ac.in" class="inline-block px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 font-bold text-sm hover:bg-blue-500 hover:text-white transition-all duration-300">
-                        25011a0308@jntuhceh.ac.in
-                    </a>
-                </div>
-            </div>
+    <section class="contact-bottom content-width"><div class="contact-bottom-mark"><i class="fa-solid fa-paper-plane"></i></div><p>Have something that could save someone's semester? <a href="mailto:25011a0308@jntuhceh.ac.in">Send it this way <i class="fa-solid fa-arrow-right"></i></a></p></section>
 
-            <a href="https://www.linkedin.com/in/armaan-singh-61b9582b9/" target="_blank" class="glass-card p-10 rounded-[32px] text-center group reveal hover:border-indigo-500/40 relative overflow-hidden flex flex-col justify-between block">
-                <div class="absolute inset-0 bg-gradient-to-b from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div class="relative z-10">
-                    <div class="w-16 h-16 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 border border-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-500 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
-                        <i class="fab fa-linkedin-in"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 text-white">LinkedIn</h3>
-                    <p class="text-zinc-400 mb-6 text-sm">Roll No: <span class="text-zinc-200 font-semibold">25011A0308</span></p>
-                    <span class="inline-block px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 font-bold text-sm group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
-                        Connect <i class="fas fa-external-link-alt ml-1 text-xs"></i>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://www.instagram.com/singh.ularity/" target="_blank" class="glass-card p-10 rounded-[32px] text-center group reveal hover:border-pink-500/40 relative overflow-hidden flex flex-col justify-between block">
-                <div class="absolute inset-0 bg-gradient-to-b from-pink-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div class="relative z-10">
-                    <div class="w-16 h-16 bg-pink-500/10 text-pink-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 border border-pink-500/20 group-hover:bg-pink-500 group-hover:text-white transition-all duration-500 shadow-[0_0_20px_rgba(236,72,153,0.2)]">
-                        <i class="fab fa-instagram"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 text-white">Instagram</h3>
-                    <p class="text-zinc-400 mb-6 text-sm">The non-academic side</p>
-                    <span class="inline-block px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 font-bold text-sm group-hover:bg-pink-500 group-hover:text-white transition-all duration-300">
-                        @singh.ularity <i class="fas fa-external-link-alt ml-1 text-xs"></i>
-                    </span>
-                </div>
-            </a>
-
-            <div class="glass-card p-10 rounded-[32px] text-center group reveal hover:border-green-500/40 relative overflow-hidden flex flex-col justify-between">
-                <div class="absolute inset-0 bg-gradient-to-b from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div class="relative z-10">
-                    <div class="w-16 h-16 bg-green-500/10 text-green-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 border border-green-500/20 group-hover:bg-green-500 group-hover:text-white transition-all duration-500 shadow-[0_0_20px_rgba(34,197,94,0.2)]">
-                        <i class="fas fa-phone-alt"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 text-white">Phone</h3>
-                    <p class="text-zinc-400 mb-6 text-sm">maintain silence fam</p>
-                    <div class="inline-block px-4 py-2 rounded-full bg-white/5 border border-white/10 text-green-400 font-bold text-xs md:text-sm cursor-not-allowed">
-                        +91 (naw i aint dropping it)
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.reveal');
-            const revealOnScroll = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-            reveals.forEach((element, index) => {
-                element.style.transitionDelay = `${index * 0.15}s`;
-                revealOnScroll.observe(element);
-            });
-        });
-    </script>
+    <footer class="site-footer content-width">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span class="brand-name">Padh<span>.ai</span><small>Surviving R25</small></span></a>
+      <p>Built for the syllabus survivors. <span>© <span data-year></span> Padh.ai</span></p>
+      <div class="footer-links"><a href="index.html">Library</a><a href="about.html">About</a><a href="#top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a></div>
+    </footer>
+  </main>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

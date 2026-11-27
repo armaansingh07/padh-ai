@@ -1,224 +1,88 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Padh.ai</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        tech: { 900: '#000000', 800: '#0a0a0c', 700: '#141417', accent: '#ffffff' }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body { background-color: #000000; color: #f4f4f5; overflow-x: hidden; }
-        .glow-orb { position: absolute; border-radius: 50%; filter: blur(140px); z-index: -1; opacity: 0.4; animation: pulse-slow 8s infinite alternate; }
-        .orb-1 { top: -5%; left: -10%; width: 50vw; height: 50vw; background: rgba(0, 195, 255, 0.2); }
-        .orb-2 { top: 40%; right: -10%; width: 45vw; height: 45vw; background: rgba(59, 130, 246, 0.15); }
-
-        @keyframes pulse-slow { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(1.1); opacity: 0.5; } }
-
-        /* Scrollytelling Animation */
-        .reveal { opacity: 0; filter: blur(10px); transform: translateY(40px) scale(0.98); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); }
-        .reveal.active { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); }
-
-        /* Error Shake Animation */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            50% { transform: translateX(8px); }
-            75% { transform: translateX(-8px); }
-        }
-        .animate-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .glass-card.hover-effect:hover {
-            transform: translateY(-8px) scale(1.02); background: rgba(255, 255, 255, 0.05);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.1);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="The story behind Padh.ai — Surviving R25.">
+  <title>About — Padh.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
-<body class="relative min-h-screen antialiased selection:bg-pink-500 selection:text-white">
-
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-
-    <nav class="fixed w-full z-50 top-0 border-b border-white/[0.05] bg-black/50 backdrop-blur-xl supports-[backdrop-filter]:bg-black/30">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
-                <i class="fas fa-layer-group text-blue-500 text-2xl drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]"></i>
-                <span class="font-bold tracking-tight text-xl text-white">Padh<span class="text-blue-500">.ai</span></span>
-            </a>
-            
-            <div class="flex gap-2 sm:gap-4 items-center">
-                <a href="index.html" class="text-sm font-semibold text-zinc-400 hover:text-white px-3 py-2 rounded-full transition-all duration-300 hover:bg-white/10 hidden sm:block">Home</a>
-                <a href="about.html" class="text-sm font-semibold text-white bg-white/10 px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-2 border border-white/10">
-                    <i class="fas fa-rocket text-xs opacity-70"></i> About
-                </a>
-                <a href="contact.html" class="text-sm font-semibold text-zinc-400 hover:text-white px-3 py-2 rounded-full transition-all duration-300 hover:bg-white/10">Contact</a>
-            </div>
-        </div>
+<body id="top" class="page-about">
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1" id="orb-1"></span><span class="orb orb-2" id="orb-2"></span><span class="orb orb-3" id="orb-3"></span><span class="ambient-grid"></span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Padh.ai home"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span class="brand-name">Padh<span>.ai</span><small>Surviving R25</small></span></a>
+      <div class="nav-links" id="navLinks"><a class="nav-link" href="index.html">Library</a><a class="nav-link active" href="about.html">About</a><a class="nav-link" href="contact.html">Contact</a></div>
+      <div class="nav-actions"><a class="nav-search nav-search-link" href="index.html#library"><i class="fa-solid fa-layer-group"></i><span>Library</span></a><button class="button button-primary button-nav" type="button" data-open-gpa><i class="fa-solid fa-calculator"></i><span>GPA Calculator</span></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
     </nav>
+  </header>
+  <main class="page-shell">
+    <section class="subpage-hero content-width hero-stagger">
+      <div class="eyebrow hero-badge"><span class="status-dot"></span> A LITTLE CONTEXT, BEFORE THE CHAOS</div>
+      <h1>Built for the <span class="gradient-text">survivors.</span></h1>
+      <p class="hero-subtitle">Padh.ai — Surviving R25</p>
+      <p class="hero-description">One organised place for the things engineering students keep asking each other for. Less digging through chats. More time for the actual degree.</p>
+      <a class="button button-primary" href="index.html#library">Back to the library <i class="fa-solid fa-arrow-right"></i></a>
+    </section>
 
-    <main class="pt-48 pb-32 px-6 max-w-3xl mx-auto">
-        
-        <header class="mb-16 reveal">
-            <h1 class="text-5xl md:text-7xl font-black mb-8 tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white via-zinc-200 to-zinc-600">
-                The Mission.
-            </h1>
-            
-            <p class="text-xl md:text-2xl text-zinc-400 font-light leading-relaxed mb-6">
-                Padh.ai spawned off like sum simple necessity, hopefully you enjoy it. If not, cry about it: <span class="text-white font-semibold">lots of love!:D</span> 
-            </p>
-            
-            <p class="text-lg text-zinc-500 leading-relaxed mb-12">
-                As a student at JNTUH, I realized that study materials and previous year questions were scattered, hidden behind ads, or locked in slow-loading portals. This site is a clean, advanced, and free alternative designed to help every student excel <br><br>
-                <span class="italic text-zinc-600">(TBH thick portfolio banana tha gng).</span>
-            </p>
-        </header>
+    <section class="about-grid content-width">
+      <article class="glass-card about-story" data-tilt>
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE IDEA</div>
+        <div class="about-quote-mark">“</div>
+        <h2>Academic resources shouldn't be a <span class="gradient-text">side quest.</span></h2>
+        <p>Padh.ai brings notes, lab records, internal test files and previous question papers into one tidy, searchable hub. The resources are organised around the R25 student journey, with Drive links kept one click away.</p>
+        <p>It's intentionally simple: find the subject, open the folder, get back to surviving.</p>
+        <div class="about-signoff"><span class="signoff-line"></span><span>THE POINT, BASICALLY</span></div>
+      </article>
+      <article class="glass-card about-principles" data-tilt>
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE HOUSE RULES</div>
+        <div class="principle-row"><span class="principle-icon"><i class="fa-solid fa-folder-tree"></i></span><div><h3>Curated, not chaotic</h3><p>Resources grouped by semester and purpose.</p></div></div>
+        <div class="principle-row"><span class="principle-icon"><i class="fa-solid fa-bolt"></i></span><div><h3>Fast by default</h3><p>Static pages, quick search and direct links.</p></div></div>
+        <div class="principle-row"><span class="principle-icon"><i class="fa-solid fa-heart"></i></span><div><h3>Made by a student</h3><p>Built around the things we actually need.</p></div></div>
+      </article>
+    </section>
 
-        <a href="contact.html" class="block reveal glass-card hover-effect rounded-[32px] p-8 md:p-10 border border-blue-500/20 relative overflow-hidden group cursor-pointer mb-12">
-            
-            <div class="absolute top-6 right-6 bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs px-3 py-1 rounded-full animate-bounce shadow-lg z-20 flex items-center gap-1 font-semibold">
-                Click me ✨
-            </div>
+    <section class="portfolio-note content-width">
+      <div class="portfolio-note-icon"><i class="fa-solid fa-camera-retro"></i></div>
+      <div><span class="eyebrow">THE ORIGIN STORY</span><h2>TBH thick portfolio banana tha gng</h2><p>Then the semester happened. Padh.ai is the plot twist.</p></div>
+      <span class="portfolio-sparkle" aria-hidden="true">✳</span>
+    </section>
 
-            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-blue-500/20 transition-colors duration-700"></div>
-            
-            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
-                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-[0_0_30px_rgba(59,130,246,0.3)] shrink-0 group-hover:scale-105 transition-transform duration-500">
-                    <i class="fas fa-user-astronaut text-3xl text-white"></i>
-                </div>
-                
-                <div>
-                    <h2 class="text-3xl font-bold mb-1 text-white tracking-tight group-hover:text-blue-300 transition-colors">Armaan Singh</h2>
-                    <div class="flex items-center gap-2">
-                        <div class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></div>
-                        <p class="text-blue-400 uppercase tracking-widest text-sm font-bold">Founder & Lead Developer</p>
-                    </div>
-                </div>
-            </div>
-        </a>
-
-        <div id="secret-container" class="reveal glass-card rounded-[32px] p-8 md:p-10 text-center relative overflow-hidden transition-all duration-700 max-w-lg mx-auto border-white/5">
-            
-            <div id="locked-state" class="relative z-10 transition-opacity duration-300">
-                <div class="w-16 h-16 bg-white/5 text-zinc-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 border border-white/10">
-                    <i class="fas fa-lock"></i>
-                </div>
-                <h3 class="text-2xl font-bold mb-2 text-white tracking-tight">Classified Vault</h3>
-                <p class="text-zinc-500 mb-6 text-sm">Restricted access. Enter passphrase to decrypt.</p>
-                
-                <div class="flex items-center justify-center gap-2 max-w-xs mx-auto">
-                    <input type="password" id="secret-input" placeholder="Password..." class="w-full bg-black/50 border border-white/10 rounded-full px-5 py-3 text-white focus:outline-none focus:border-white/30 transition-colors text-sm text-center tracking-widest">
-                    <button id="unlock-btn" class="bg-white/10 hover:bg-white/20 border border-white/10 text-white h-[46px] w-[46px] rounded-full transition-all flex items-center justify-center shrink-0">
-                        <i class="fas fa-key text-sm"></i>
-                    </button>
-                </div>
-                <p id="error-msg" class="text-red-400/80 text-xs font-semibold mt-4 opacity-0 transition-opacity duration-300">
-                    <i class="fas fa-times-circle mr-1"></i> Access Denied. Locked.
-                </p>
-            </div>
-
-            <div id="unlocked-state" class="relative z-10 hidden opacity-0 transition-opacity duration-700">
-                <div class="absolute inset-0 bg-pink-500/20 rounded-full blur-[100px] pointer-events-none"></div>
-                
-                <div class="w-20 h-20 bg-pink-500/20 text-pink-400 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 border border-pink-500/30 shadow-[0_0_30px_rgba(236,72,153,0.4)]">
-                    <i class="fas fa-heart animate-pulse"></i>
-                </div>
-                <h3 class="text-2xl md:text-3xl font-black text-white mb-3 tracking-tight">
-                    sans is js a baybie <br> and i love her 💖💝💘
-                </h3>
-            </div>
-
+    <section class="classified-section content-width">
+      <div class="classified-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> RESTRICTED ACCESS</div><h2>The <span class="gradient-text">Classified Vault.</span></h2><p>Not everything in the archive is for the public timeline.</p></div><span class="classified-stamp"><i class="fa-solid fa-lock"></i> CLASSIFIED / 001</span></div>
+      <div class="glass-card classified-card" data-tilt>
+        <div class="classified-terminal"><span class="terminal-lights"><i></i><i></i><i></i></span><span>PADH.AI // PRIVATE DIRECTORY</span><span class="terminal-status">ENCRYPTED</span></div>
+        <div class="classified-content">
+          <div class="classified-lock-icon"><i class="fa-solid fa-fingerprint"></i></div>
+          <div class="classified-copy"><h3>Passphrase required.</h3><p>Enter the correct key to unlock this very serious classified material.</p></div>
+          <form class="vault-form" id="vaultForm">
+            <label class="sr-only" for="vaultPassphrase">Passphrase</label>
+            <input id="vaultPassphrase" type="password" placeholder="Enter passphrase" autocomplete="off" spellcheck="false" required>
+            <button class="button button-primary" type="submit">Unlock <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <p class="vault-feedback" id="vaultFeedback" aria-live="polite">ACCESS LEVEL: UNKNOWN</p>
+          <div class="vault-secret" id="vaultSecret" hidden><span class="secret-label"><i class="fa-solid fa-heart"></i> DECLASSIFIED MESSAGE</span><p>sans is js a baybie and i love her 💖💝💘</p></div>
         </div>
+        <div class="classified-bottom"><span>THIS AREA IS MONITORED BY ABSOLUTELY NOBODY</span><span>END-TO-END VIBES <i class="fa-solid fa-shield-heart"></i></span></div>
+      </div>
+    </section>
 
-    </main>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Scrollytelling functionality
-            const reveals = document.querySelectorAll('.reveal');
-            const revealOnScroll = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-            reveals.forEach((element, index) => {
-                element.style.transitionDelay = `${index * 0.15}s`;
-                revealOnScroll.observe(element);
-            });
-
-            // Secret Vault Functionality
-            const secretContainer = document.getElementById('secret-container');
-            const lockedState = document.getElementById('locked-state');
-            const unlockedState = document.getElementById('unlocked-state');
-            const secretInput = document.getElementById('secret-input');
-            const unlockBtn = document.getElementById('unlock-btn');
-            const errorMsg = document.getElementById('error-msg');
-
-            function checkPassword() {
-                const pass = secretInput.value.trim().toLowerCase();
-                
-                if (pass === 'sans') {
-                    // Success! Hide locked state
-                    lockedState.style.opacity = '0';
-                    setTimeout(() => {
-                        lockedState.classList.add('hidden');
-                        unlockedState.classList.remove('hidden');
-                        
-                        // Add pink border and shadow to container
-                        secretContainer.classList.remove('border-white/5');
-                        secretContainer.classList.add('border-pink-500/50', 'shadow-[0_0_40px_rgba(236,72,153,0.15)]', 'bg-pink-500/5');
-                        
-                        // Fade in unlocked state
-                        setTimeout(() => {
-                            unlockedState.style.opacity = '1';
-                        }, 50);
-                    }, 300);
-
-                } else {
-                    // Fail! Shake and show error
-                    errorMsg.style.opacity = '1';
-                    secretInput.value = '';
-                    
-                    // Trigger shake animation
-                    secretContainer.classList.remove('animate-shake');
-                    void secretContainer.offsetWidth; // Trigger reflow to restart animation
-                    secretContainer.classList.add('animate-shake');
-                    
-                    setTimeout(() => {
-                        errorMsg.style.opacity = '0';
-                    }, 2500); // Hide error after 2.5s
-                }
-            }
-
-            unlockBtn.addEventListener('click', checkPassword);
-            secretInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') checkPassword();
-            });
-        });
-    </script>
+    <footer class="site-footer content-width">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span class="brand-name">Padh<span>.ai</span><small>Surviving R25</small></span></a>
+      <p>Built for the syllabus survivors. <span>© <span data-year></span> Padh.ai</span></p>
+      <div class="footer-links"><a href="index.html">Library</a><a href="contact.html">Contact</a><a href="#top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a></div>
+    </footer>
+  </main>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
